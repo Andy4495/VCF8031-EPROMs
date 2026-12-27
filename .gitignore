@@ -1,0 +1,7 @@
+.vscode/*
+Ignore-Files/*
+.DS_Store
+a.out
+*.o
+*.lst
+*.zip
