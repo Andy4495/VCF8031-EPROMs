@@ -2,11 +2,11 @@
 
 [![Check Markdown Links](https://github.com/Andy4495/VCF8031-EPROMs/actions/workflows/check-links.yml/badge.svg)](https://github.com/Andy4495/VCF8031-EPROMs/actions/workflows/check-links.yml)
 
+This repo contains additional EPROM files, a hardware fix, and other information related to the [VCF_8031 project][1] that others might find useful.
+
 The [VCF_8031 project][1] created by [channelmaniac][1a] for VCF Southwest 2024 is an easy-to-build single board computer based on the Intel 8031 microcontroller. The project repo includes an instruction manual, PCB Gerber files, and the BASIC-51 software for the EPROM.
 
-The project repo also includes an optional expansion board which contains two EPROMS, an 8Kx8 RAM, and address decoding logic. The intended purpose of the expansion board is to support [CamelForth][4], but the board is designed in such a way that it could be used for other program expansions.
-
-This repo (VCF8031-EPROMs) contains additional EPROM files and information that others might find useful.
+The [VCF_8031 project][1] repo also includes an optional expansion board which contains two EPROMS, an 8Kx8 RAM, and address decoding logic. The intended purpose of the expansion board is to support [CamelForth][4], but the board is designed in such a way that it could be used for other program expansions.
 
 ## EPROMs
 
