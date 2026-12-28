@@ -23,11 +23,19 @@ Since the A51 assembler is "vintage" and can be cumbersome to install on modern 
 I also created a binary version of the CamelForth hex file, in case your EPROM programmer does not support Intel HEX format.
 
 - CamelForth EPROM (ROM1/U2) binary format [download][51]
-  - Note that this file is available from the VCF_8031 repo in [Intel Hex format][50]
+  - Note that this file is available from the [VCF_8031][1] repo in [Intel Hex format][50]
 - Keyword Extension EPROM (ROM0/U1) binary format [download][53]
   - Intel Hex format [download][52]
 
-## 8031 Processor Board Notes
+## Main Processor Board Notes
+
+### Schematic and PCB Error
+
+IC U5 (74HCT00) is not necessary, and incorrectly generates the `/OE` signal for the RAM. Instead of populating U5, just place a jumper between pins 9 and 10 of the U5 footprint. This change directly connects the `/RD` signal from the 8031 to the `/OE` signal of the RAM.
+
+The 8031 only generates a `/RD` signal when reading from external data (RAM) space. The `A15` address line is connected to the RAM `/CE` input. These signals together fully decode the external RAM from `$0000` to `$7FFF`.
+
+This incorrect address decoding of the RAM chip causes bus contention with the Expansion PCB, resulting in only specific types of EPROM chips to work on the expansion board.
 
 ### Alternate Power Connection
 
@@ -47,7 +55,7 @@ Note that the FTDI pin ordering is different from CN3, so you can't just plug an
 
 ### 8031/8051 Variants
 
-There are many variants and clones in the 8031/8051 family. Since the board ties the EA signal (pin 31) to ground, many of these variants will work in addition to the Intel 8031. Pre-programmed chips (e.g. 8051 chips with "P") suffix will not work, as they have the security bit enabled from the factory and do not allow external memory access even if the EA pin is pulled low.
+There are many variants and clones in the 8031/8051 family. Since the board ties the `/EA` signal (pin 31) to ground, many of these variants will work in addition to the Intel 8031. Pre-programmed chips (e.g. 8051 chips with "P") suffix will not work, as they have the security bit enabled from the factory and do not allow external memory access even if the EA pin is pulled low.
 
 I have successfuly tested Siemens [SAB-C501G][14] (8051 clone) with the board.
 
@@ -56,6 +64,14 @@ I have successfuly tested Siemens [SAB-C501G][14] (8051 clone) with the board.
 Type \<control-w\> \<control-c\> to print the BASIC-52 author names.
 
 ## Expansion PCB Board Notes
+
+### EPROM Chip Types
+
+The Expansion PCB [ReadMe][15] mentions that only SGS M2764A or ST M2764A EPROM chips work with the Expansion PCB. This is caused by the incorrect Main Processor Board RAM `/OE` signal decoding. If you implement the Main Processor Board fix [above](#schematic-and-pcb-error), then pretty much any 8Kx8 EPROM should work. I have successfully used Intel 2764A (250ns), National 27C64 (200ns), and ST 27C64 (100ns) parts.
+
+### U4 - 74'00 Quad NAND Gate Alternates
+
+The PCB and Expansion PCB Kit Instructions list a 74LS00 part for U4. Note that 74HC00 or 74HCT00 will also work. Feel free to use whichever you have available in your parts inventory.
 
 ### BASIC-52 Keyword Extension
 
@@ -74,7 +90,7 @@ The following explains how VCF_8031 implements CamelForth, and the same procedur
         RET
     ```
 
-2. With BIT 45 set, BASIC-52 will call location 2078H to load the address of the lookup table for the new token
+2. With BIT 2DH set, BASIC-52 will call location 2078H to load the address of the lookup table for the new token
 
     ```asm
         ORG    2078H
@@ -113,11 +129,14 @@ The following explains how VCF_8031 implements CamelForth, and the same procedur
         LJMP    0A000H     ; Jump to CamelForth EPROM code
     ```
 
+### Expansion RAM Address Decoding
+
+The `/OE` signal for the RAM on the Expansion PCB is decoded a little differently than the RAM on the Main Processor Board. Since the RAM is meant to be accessible in both program and data space, then the `PSEN` and `/RD` signals are ANDed together to generate `/OE`. The AND function is implemented with two NANDs, with the second NAND used to invert the result of the first NAND. Gates 3 and 4 of U4 are unused.
+
 ## To-Do
 
 Items I'd like to get to:
 
-- Note on which types of EPROMs I was able to get working on the expansion PCB, also testing if a 74HCT00 chip will work in place of the 74LS00 at U4
 - Improved FTDI adapter connection to CN3
 
 ## References
@@ -155,6 +174,7 @@ Other files in this repository are released under what is commonly called the [M
 [12]: https://www.sparkfun.com/sparkfun-ftdi-basic-breakout-5v.html
 [13]: https://www.camelforth.com/page.php?4
 [14]: https://rocelec.widen.net/view/pdf/mbqy57f4ps/SIEMS040-1.pdf
+[15]: https://github.com/channelmaniac/VCF_8031/tree/main/Expansion%20PCB
 [50]: https://github.com/channelmaniac/VCF_8031/raw/refs/heads/main/Expansion%20PCB/CAMEL51.OBJ
 [51]: ./CAMEL51.bin
 [52]: ./ExtBASIC.hex

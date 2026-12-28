@@ -10,7 +10,7 @@ The Expansion PCB Keyword Extension EPROM files (ExtBASIC.hex and ExtBASIC.bin)
 are based on sample code from the BASIC-52 Reference Manual Chapter 12.
 
 Other files not listed above: 
-Other files in this repository are Copyright (c) 2025 Andreas Taylor and 
+Other files in this repository are Copyright (c) 2026 Andreas Taylor and 
 released under what is commonly called the MIT License:
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
