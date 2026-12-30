@@ -16,7 +16,7 @@ The [VCF_8031 repo][1] includes the [binary file][9] to program the EPROM with B
 
 ### Expansion PCB Board
 
-The Expansion PCB holds two EPROMS, each needing its own program file. [VCF_8031][1] includes an Intel Hex formatted file for the CamelForth software (ROM1/U2), but only includes the assembly listing of the BASIC Keyword Extension code needed for ROM0/U1.
+The Expansion PCB holds two EPROMS, each needing its own program file. [VCF_8031][1] includes an Intel Hex formatted file for the CamelForth software (ROM1/U2), but only includes the assembly listing of the BASIC Keyword Extension code needed for ROM0/U1. It does not include the binary file needed to program the Keyword Extension EPROM (ROM0/U1).
 
 Since the A51 assembler is "vintage" and can be cumbersome to install on modern PCs, I manually created hex and binary versions of the code needed to implement the Keyword Extensions for ROM0/U1 on the Expansion PCB.
 
@@ -49,7 +49,7 @@ If you want to power the board using a regulated +5V supply through the barrel c
 
 ### Connecting TTL to Serial Adapter
 
-If using an TTL serial to USB adapter - sometimes called "FTDI Adapter" like [this one][12] - be sure to use a +5V version. You can power the board with the FTDI adapter if you modified the board to route the +5V signal to CN3 pin 1. Connect CN3 TX pin to FTDI TX pin and CN3 RX pin to FTDI RX pin.
+If using a TTL serial to USB adapter - sometimes called "FTDI Adapter" like [this one][12] - be sure to use a +5V version. You can power the board with the FTDI adapter if you modified the board to route the +5V signal to CN3 pin 1. Connect CN3 TX pin to FTDI TX pin and CN3 RX pin to FTDI RX pin.
 
 Note that the FTDI pin ordering is different from CN3, so you can't just plug an FTDI board directly into CN3. Either use jumper wires to connect +5V, GND, TX, RX or create an adapter board to properly route the signals.
 
@@ -77,20 +77,20 @@ The PCB and Expansion PCB Kit Instructions list a 74LS00 part for U4. Note that 
 
 Chapter 12 of the BASIC-52 [Reference Manual][6] describes the process for adding keywords to BASIC-52, including code examples. This is the method used by VCF_8031 to add the "CAMEL" keyword to invoke CamelForth when using the Expansion PCB.
 
-The following explains how VCF_8031 implements CamelForth, and the same procedure can be used to add other keywords. The code below is largely copied from the [Reference Manual][6], with some minor changes to implement the "CAMEL keyword to invoke CamelForth:
+The following explains how VCF_8031 implements CamelForth, and the same procedure can be used to add other keywords. The code below is largely copied from the [Reference Manual][6], with some minor changes to implement the `CAMEL` keyword to invoke CamelForth:
 
 1. Inform BASIC-52 of the expansion option:
 
     ```asm
         ORG    2002H
-        DB     5AH
+        DB     5AH         ; Tell BASIC-52 to call external code memory location 2048H
 
         ORG    2048H
-        SETB   2DH
+        SETB   2DH         ; Tell BASIC-52 that the expansion option is available
         RET
     ```
 
-2. With BIT 2DH set, BASIC-52 will call location 2078H to load the address of the lookup table for the new token
+2. When BIT 2DH is set, BASIC-52 will call location 2078H to load the address of the lookup table for new tokens:
 
     ```asm
         ORG    2078H
@@ -112,13 +112,15 @@ The following explains how VCF_8031 implements CamelForth, and the same procedur
 4. BASIC-52 calls location 2070H to load the address of the vector table. The vector table contains the address of the routines to execute the user token.
 
     ```asm
-        ORG    2070H       ; LOCATION BASIC CALLS TO GET USER LOOKUP
+        ORG    2070H       ; BASIC calls 2070H to load user token vector table
         MOV    DPTR,#VECTOR_TABLE
-        RET                ; This RET statement is missing from the Reference manual, but implied by the statement that “BASIC CALLS” 2020H to load the address of the vector table
+        RET                ; This RET statement is missing from the Reference manual, but
+                           ; is implied by the comment that “BASIC CALLS” 2070H to load
+                           ; the address of the vector table
 
     VECTOR_TABLE:    
         ORG     2300H      ; This location is arbitrary
-        DW      RUN_CAMEL  ; ADDRESS OF DISPLAY, first entry is Token ID 10H
+        DW      RUN_CAMEL  ; Address to run for CAMEL; first table entry is Token ID 10H
     ```
 
 5. Define the code that runs CamelForth. Since the CamelForth code is located on the EPROM decoded at address 0A000H, then our code will jump to the CamelForth Code.
