@@ -31,7 +31,7 @@ I also created a binary version of the CamelForth hex file, in case your EPROM p
 
 ### Schematic and PCB Error
 
-IC U5 (74HCT00) is not necessary, and incorrectly generates the `/OE` signal for the RAM. Instead of populating U5, just place a jumper between pins 9 and 10 of the U5 footprint. This change directly connects the `/RD` signal from the 8031 to the `/OE` signal of the RAM.
+IC U5 (74HCT00) is not necessary, and incorrectly generates the `/OE` signal for the RAM. Instead of populating U5, just place a jumper between pins 10 and 11 of the U5 footprint. This change directly connects the `/RD` signal from the 8031 to the `/OE` signal of the RAM.
 
 The 8031 only generates a `/RD` signal when reading from external data (RAM) space. The `A15` address line is connected to the RAM `/CE` input. These signals together fully decode the external RAM from `$0000` to `$7FFF`.
 
