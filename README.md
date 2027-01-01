@@ -135,12 +135,6 @@ The following explains how VCF_8031 implements CamelForth, and the same procedur
 
 The `/OE` signal for the RAM on the Expansion PCB is decoded a little differently than the RAM on the Main Processor Board. Since the RAM is meant to be accessible in both program and data space, then the `PSEN` and `/RD` signals are ANDed together to generate `/OE`. The AND function is implemented with two NANDs, with the second NAND used to invert the result of the first NAND. Gates 3 and 4 of U4 are unused.
 
-## To-Do
-
-Items I'd like to get to:
-
-- Improved FTDI adapter connection to CN3
-
 ## References
 
 - VCF_8031 [repo][1]
