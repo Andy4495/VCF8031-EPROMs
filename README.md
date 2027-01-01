@@ -151,7 +151,7 @@ The `/OE` signal for the RAM on the Expansion PCB is decoded a little differentl
 
 The [CamelForth/8051][13] EPROM binary file (CAMEL51.bin) is distributed under the terms of the GNU General Public License as published by the Free Software Foundation; either version 3 of the License, or (at your option) any later version. For a copy of the GNU General Public License, see <http://www.gnu.org/licenses/>.
 
-The Expansion PCB Keyword Extension EPROM files (ExtBASIC.hex and ExtBASIC.bin) are based on sample code from the BASIC-52 [Reference Manual][6] Chapter 12.
+The Expansion PCB Keyword Extension EPROM files (ExtBASIC.hex and ExtBASIC.bin) used assembly language instructions based on the sample code from the BASIC-52 [Reference Manual][6] Chapter 12. The files were then hand-generated (i.e., by looking up the hex opcode) based on the assembly language instructions. Since the files were trivial to create and based on BASIC-52 opcode tables and extension documentation, I consider these to be in the public domain.
 
 Other files in this repository are released under what is commonly called the [MIT License][100]. See the file [`LICENSE.txt`][101] in this repository.
 

@@ -7,7 +7,11 @@ For a copy of the GNU General Public License, see <http://www.gnu.org/licenses/>
 
 ExtBASIC.hex and ExtBASIC.bin: 
 The Expansion PCB Keyword Extension EPROM files (ExtBASIC.hex and ExtBASIC.bin) 
-are based on sample code from the BASIC-52 Reference Manual Chapter 12.
+used assembly language instructions based on the sample code from the BASIC-52 
+Reference Manual Chapter 12. The files were then hand-generated (i.e., by looking 
+up the hex opcode) based on the assembly language instructions. Since the files 
+were trivial to create and based on BASIC-52 opcode tables and extension 
+documentation, I consider these to be in the public domain.
 
 Other files not listed above: 
 Other files in this repository are Copyright (c) 2026 Andreas Taylor and 
